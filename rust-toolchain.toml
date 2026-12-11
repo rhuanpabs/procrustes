@@ -1,0 +1,4 @@
+# Versão fixa do Rust: a release é compilada com a mesma versão usada no PC.
+# Para atualizar, troque aqui e em RUST_VERSION no .github/workflows/release.yml.
+[toolchain]
+channel = "1.100.1"

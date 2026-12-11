@@ -1,0 +1,49 @@
+# Configuração do git-cliff: gera o CHANGELOG.md a partir dos commits
+# (Conventional Commits) e calcula a próxima versão (SemVer).
+
+[changelog]
+header = """
+# Changelog
+
+Todas as mudanças importantes deste projeto ficam registradas aqui.
+
+O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
+projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+"""
+body = """
+{% if version %}\
+## [{{ version | trim_start_matches(pat="v") }}] - {{ timestamp | date(format="%Y-%m-%d") }}
+{% else %}\
+## [Não lançado]
+{% endif %}\
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group | striptags | trim }}
+{% for commit in commits %}
+- {% if commit.scope %}**{{ commit.scope }}:** {% endif %}{{ commit.message | split(pat="\n") | first | trim | upper_first }}\
+{% endfor %}
+{% endfor %}\n
+"""
+footer = ""
+trim = false
+
+[git]
+conventional_commits = true
+filter_unconventional = true
+split_commits = false
+protect_breaking_commits = true
+filter_commits = true
+tag_pattern = "v[0-9].*"
+sort_commits = "oldest"
+commit_parsers = [
+  { message = "^chore\\(release\\)", skip = true },
+  { field = "breaking", pattern = "true", group = "<!-- 0 -->Mudanças incompatíveis" },
+  { message = "^feat", group = "<!-- 1 -->Novidades" },
+  { message = "^fix", group = "<!-- 2 -->Correções" },
+  { message = "^perf", group = "<!-- 3 -->Desempenho" },
+  { message = "^(docs|chore|ci|test|refactor|style|build)", skip = true },
+  { message = ".*", skip = true },
+]
+
+[bump]
+features_always_bump_minor = true
+breaking_always_bump_major = true
