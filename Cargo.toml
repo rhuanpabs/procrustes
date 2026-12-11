@@ -1,6 +1,6 @@
 [package]
 name = "procrustes"
-version = "1.1.0"
+version = "1.0.0"
 edition = "2024"
 description = "Comprime vídeos para caber no limite de upload do Discord"
 publish = false
